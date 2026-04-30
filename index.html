@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAJOR PETA IN GAS TURBINE ENGINE 3</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-primary: #0a0e17;
+      --bg-secondary: #111827;
+      --surface: #1e293b;
+      --surface-alt: #334155;
+      --accent: #00d4ff;
+      --danger: #ff4757;
+      --success: #2ed573;
+      --warning: #ffa502;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: #475569;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .status-display {
+      background: var(--danger);
+      border-radius: 50px;
+      padding: 1rem 1.5rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .status-display.safe {
+      background: var(--success);
+      color: #000;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .panel-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .control {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .control-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .control-value {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid var(--bg-primary);
+    }
+
+    .slider-range {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* FIXED GAUGE COLORS */
+    .gauge-container {
+      text-align: center;
+    }
+
+    .gauge {
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 1rem;
+      position: relative;
+      border-radius: 50%;
+      border: 8px solid var(--surface);
+      transition: all 0.5s ease;
+    }
+
+    .gauge.normal {
+      background: conic-gradient(
+        var(--success) 0deg 180deg,
+        var(--surface-alt) 180deg 360deg
+      );
+    }
+
+    .gauge.warning {
+      background: conic-gradient(
+        var(--success) 0deg 120deg,
+        var(--warning) 120deg 220deg,
+        var(--surface-alt) 220deg 360deg
+      );
+    }
+
+    .gauge.danger {
+      background: conic-gradient(
+        var(--danger) 0deg 360deg
+      );
+    }
+
+    .gauge-inner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 200px;
+      background: var(--surface);
+      border-radius: 50%;
+      border: 4px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .needle {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      width: 4px;
+      height: 90px;
+      background: var(--accent);
+      transform-origin: bottom center;
+      border-radius: 2px 2px 0 0;
+      transition: transform 0.3s ease;
+    }
+
+    .needle::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -8px;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg-primary);
+    }
+
+    .gauge-value {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .gauge-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+    }
+
+    /* ENHANCED FLOWCHART */
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(0, 212, 255, 0.05);
+      border-radius: var(--radius);
+      border: 1px solid var(--accent);
+    }
+
+    .flow-node {
+      width: 140px;
+      height: 65px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      position: relative;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .flow-node.active {
+      border-color: var(--accent);
+      background: rgba(0, 212, 255, 0.2);
+      color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .flow-node.danger {
+      border-color: var(--danger);
+      background: var(--danger);
+      color: #fff;
+      animation: pulse 1s infinite;
+    }
+
+    .flow-node.success {
+      border-color: var(--success);
+      background: var(--success);
+      color: #000;
+      box-shadow: 0 0 20px rgba(46, 213, 115, 0.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .flow-arrow {
+      width: 3px;
+      height: 35px;
+      background: var(--border);
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .flow-arrow::after {
+      content: '▼';
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: var(--border);
+      transition: all 0.4s ease;
+    }
+
+    .flow-arrow.danger::after {
+      color: var(--danger);
+    }
+
+    .flow-arrow.success::after {
+      color: var(--success);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .status-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .status-card.danger {
+      border-color: var(--danger);
+      background: rgba(255, 71, 87, 0.1);
+    }
+
+    .status-value {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .alert {
+      background: rgba(255, 71, 87, 0.15);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .alert.safe {
+      background: rgba(46, 213, 115, 0.15);
+      border-color: var(--success);
+    }
+
+    .alert-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .code-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      grid-column: 1 / -1;
+    }
+
+    .code-header {
+      background: var(--surface);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .fault-tag {
+      padding: 0.75rem 1.25rem;
+      border-radius: 25px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .fault-tag.safe {
+      background: var(--success);
+      color: #000;
+    }
+
+    .code-content {
+      background: #0f0f23;
+      padding: 2rem;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-height: 500px;
+      overflow-y: auto;
+      color: #e2e8f0;
+    }
+
+    .code-keyword { color: #00d4ff; font-weight: 600; }
+    .code-number { color: #ffa502; }
+    .code-string { color: #2ed573; }
+    .code-comment { color: #64748b; }
+    .code-operator { color: #ff4757; }
+    .code-flow { color: #00d4ff; background: rgba(0,212,255,0.1); padding: 0.2rem 0.4rem; border-radius: 4px; }
+
+    @media (max-width: 1200px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .flowchart {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .flow-node {
+        width: 120px;
+        height: 55px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">⚙️</div>
+        <div>
+          <h1>FADEC SIMULATOR</h1>
+          <div class="subtitle">GAS TURBINE ENGINE 3 • MAJOR PETA</div>
+        </div>
+      </div>
+      <div id="statusDisplay" class="status-display safe">SYSTEM OPERATIONAL</div>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Controls Panel -->
+      <div class="panel">
+        <h2 class="panel-title"> Engine Control Parameters</h2>
+        <div class="control-group">
+          <div class="control">
+            <div class="control-label">Mass Air Flow (kg/s)</div>
+            <div class="control-value" id="waDisplay">180</div>
+            <div>
+              <input type="range" id="waSlider" min="0" max="500" value="180">
+              <div class="slider-range"><span>0</span><span>500</span></div>
+            </div>
+          </div>
+          
+          <div class="control">
+            <div class="control-label">Ambient Temp (°C)</div>
+            <div class="control-value" id="tempDisplay">15</div>
+            <div>
+              <input type="range" id="tempSlider" min="-20" max="200" value="15">
+              <div class="slider-range"><span>-20</span><span>200</span></div>
+            </div>
+          </div>
+          
+          <div class="control">
+            <div class="control-label">Fan Speed (RPM)</div>
+            <div class="control-value" id="rpmDisplay">8200</div>
+            <div>
+              <input type="range" id="rpmSlider" min="0" max="12000" value="8200">
+              <div class="slider-range"><span>0</span><span>12K</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gauge + Enhanced Flowchart Panel -->
+      <div class="panel">
+        <h2 class="panel-title"> EGT Monitor + FADEC Logic Flow</h2>
+        <div class="gauge-container">
+          <div class="gauge normal" id="gauge">
+            <div class="needle" id="needle"></div>
+            <div class="gauge-inner">
+              <div class="gauge-value" id="egtDisplay">1050</div>
+              <div class="gauge-label">EXHAUST GAS TEMP</div>
+            </div>
+          </div>
+          <div style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; margin-top: 1rem;">
+            SAFETY LIMIT: <span id="limitDisplay">1000°C</span>
+          </div>
+          
+          <!-- ENHANCED FADEC FLOWCHART -->
+          <div class="flowchart">
+            <div class="flow-node active" id="flowMeasure"> MEASURE<br>Wa, T, N1</div>
+            <div class="flow-arrow" id="arrow1"></div>
+            <div class="flow-node active" id="flowCalc"> CALC<br>EGT</div>
+            <div class="flow-arrow" id="arrow2"></div>
+            <div class="flow-node" id="flowCheck"> EGT > 1000°C?</div>
+            <div class="flow-arrow" id="flowArrowDecision"></div>
+            <div class="flow-node" id="flowDecision">ACTION</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Panel -->
+      <div class="panel">
+        <h2 class="panel-title">System Status</h2>
+        <div class="status-grid">
+          <div class="status-card" id="conditionCard">
+            <div class="status-value" id="conditionDisplay">NORMAL</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">OPERATION MODE</div>
+          </div>
+          <div class="status-card">
+            <div class="status-value" id="fuelDisplay">12.0 L/min</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">FUEL FLOW</div>
+          </div>
+        </div>
+        <div id="alertBox" class="alert safe">
+          <div class="alert-title"> ALL SYSTEMS NORMAL</div>
+          <div style="font-size: 0.95rem; line-height: 1.5;">Parameters within safe limits. FADEC optimal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code Panel -->
+    <div class="code-panel">
+      <div class="code-header">
+        <div class="code-title">⚙️ FADEC Control Logic + Flowchart (Live)</div>
+        <div id="faultTag" class="fault-tag safe">NO FAULTS</div>
+      </div>
+      <div class="code-content" id="codeDisplay">
+        // Initializing FADEC simulation...
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      wa: 180,
+      temp: 15,
+      fanSpeed: 8200,
+      limit: 1000
+    };
+
+    const elements = {
+      waSlider: document.getElementById('waSlider'),
+      tempSlider: document.getElementById('tempSlider'),
+      rpmSlider: document.getElementById('rpmSlider'),
+      waDisplay: document.getElementById('waDisplay'),
+      tempDisplay: document.getElementById('tempDisplay'),
+      rpmDisplay: document.getElementById('rpmDisplay'),
+      egtDisplay: document.getElementById('egtDisplay'),
+      fuelDisplay: document.getElementById('fuelDisplay'),
+      conditionDisplay: document.getElementById('conditionDisplay'),
+      statusDisplay: document.getElementById('statusDisplay'),
+      alertBox: document.getElementById('alertBox'),
+      conditionCard: document.getElementById('conditionCard'),
+      needle: document.getElementById('needle'),
+      limitDisplay: document.getElementById('limitDisplay'),
+      faultTag: document.getElementById('faultTag'),
+      codeDisplay: document.getElementById('codeDisplay'),
+      gauge: document.getElementById('gauge'),
+      // Enhanced Flowchart elements
+      flowMeasure: document.getElementById('flowMeasure'),
+      flowCalc: document.getElementById('flowCalc'),
+      flowCheck: document.getElementById('flowCheck'),
+      flowDecision: document.getElementById('flowDecision'),
+      flowArrowDecision: document.getElementById('flowArrowDecision'),
+      arrow1: document.getElementById('arrow1'),
+      arrow2: document.getElementById('arrow2')
+    };
+
+    function updateSlider(slider, display, min, max) {
+      const value = Number(slider.value);
+      const percent = ((value - min) / (max - min)) * 100;
+      slider.style.background = `linear-gradient(90deg, var(--accent) 0%, var(--accent) ${percent}%, var(--surface-alt) ${percent}%, var(--surface-alt) 100%)`;
+      display.textContent = Math.round(value);
+    }
+
+    function calculateEngineState() {
+      const fuelFlowBase = state.wa / 15;
+      const egt = state.temp + (state.wa * fuelFlowBase * 0.48) + ((12000 - state.fanSpeed) * 0.02);
+      let fuelFlow = fuelFlowBase;
+      
+      if (egt > state.limit) {
+        fuelFlow *= 0.8;
+      }
+      
+      return { 
+        egt: Math.round(egt), 
+        fuelFlow: fuelFlow.toFixed(1), 
+        overLimit: egt > state.limit 
+      };
+    }
+
+    function updateGauge(egt, overLimit) {
+      // Update needle position
+      const normalized = Math.max(0, Math.min(1500, egt));
+      const angle = -45 + (normalized / 1500) * 270;
+      elements.needle.style.transform = `rotate(${angle}deg)`;
+      
+      // FIXED: Clear gauge colors and set proper ones
+      elements.gauge.className = 'gauge';
+      if (overLimit) {
+        elements.gauge.classList.add('danger'); // Full red for overheating
+      } else {
+        elements.gauge.classList.add('normal'); // Green + dark for normal
+      }
+    }
+
+    function updateFlowchart(overLimit) {
+      // Reset all elements
+      [elements.flowMeasure, elements.flowCalc, elements.flowCheck, elements.flowDecision].forEach(node => {
+        node.className = 'flow-node';
+      });
+      [elements.arrow1, elements.arrow2, elements.flowArrowDecision].forEach(arrow => {
+        arrow.className = 'flow-arrow';
+      });
+      
+      // Always active: measure and calculate
+      elements.flowMeasure.classList.add('active');
+      elements.flowCalc.classList.add('active');
+      elements.arrow1.classList.add('active');
+      elements.arrow2.classList.add('active');
+      
+      if (overLimit) {
+        // Overheat path - red/danger
+        elements.flowCheck.classList.add('danger');
+        elements.flowDecision.classList.add('danger');
+        elements.flowArrowDecision.classList.add('danger');
+      } else {
+        // Normal path - green/success
+        elements.flowCheck.classList.add('success');
+        elements.flowDecision.classList.add('success');
+        elements.flowArrowDecision.classList.add('success');
+      }
+    }
+
+    function updateVisuals({ egt, fuelFlow, overLimit }) {
+      elements.egtDisplay.textContent = egt;
+      elements.fuelDisplay.textContent = `${fuelFlow} L/min`;
+      updateGauge(egt, overLimit);
+      updateFlowchart(overLimit);
+      
+      if (overLimit) {
+        elements.conditionDisplay.textContent = 'WARNING';
+        elements.conditionCard.className = 'status-card danger';
+        elements.statusDisplay.textContent = 'OVERTEMPERATURE';
+        elements.statusDisplay.className = 'status-display';
+        elements.alertBox.className = 'alert';
+        elements.alertBox.innerHTML = `
+          <div class="alert-title">OVERTEMPERATURE ALERT</div>
+          <div style="font-size: 0.95rem; line-height: 1.5;">EGT exceeds limit (${egt}°C > 1000°C). Fuel flow reduced 20%.</div>
+        `;
+        elements.faultTag.className = 'fault-tag';
+        elements.faultTag.textContent = 'T4_OVR_TEMP';
+        elements.limitDisplay.style.color = 'var(--danger)';
+        elements.limitDisplay.textContent = '1000°C ';
+      } else {
+        elements.conditionDisplay.textContent = 'NORMAL';
+        elements.conditionCard.className = 'status-card';
+        elements.statusDisplay.textContent = 'SYSTEM OPERATIONAL';
+        elements.statusDisplay.className = 'status-display safe';
+        elements.alertBox.className = 'alert safe';
+        elements.alertBox.innerHTML = `
+          <div class="alert-title">ALL SYSTEMS NORMAL</div>
+          <div style="font-size: 0.95rem; line-height: 1.5;">Parameters within safe limits. FADEC optimal.</div>
+        `;
+        elements.faultTag.className = 'fault-tag safe';
+        elements.faultTag.textContent = 'NO FAULTS';
+        elements.limitDisplay.style.color = 'var(--success)';
+        elements.limitDisplay.textContent = '1000°C ✓';
+      }
+    }
+
+    function updateCode({ egt, fuelFlow, overLimit }) {
+      const code = `
+<span class="code-line"><span class="code-comment">// FADEC CONTROL LOGIC WITH FLOWCHART EXECUTION</span></span>
+<span class="code-line"><span class="code-flow">[1]</span> <span class="code-keyword">double</span> wa = <span class="code-number">${state.wa.toFixed(1)}</span>;</span>
+<span class="code-line"><span class="code-flow">[1]</span> <span class="code-keyword">double</span> temp = <span class="code-number">${state.temp.toFixed(1)}</span>;</span>
+<span class="code-line"><span class="code-flow">[1]</span> <span class="code-keyword">double</span> rpm = <span class="code-number">${state.fanSpeed.toFixed(0)}</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-flow">[2]</span> <span class="code-keyword">double</span> fuelFlow = wa / <span class="code-number">15.0</span>;</span>
+<span class="code-line"><span class="code-flow">[2]</span> <span class="code-keyword">double</span> egt = temp + (wa * fuelFlow * <span class="code-number">0.48</span>) + ((<span class="code-number">12000</span> - rpm) * <span class="code-number">0.02</span>);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-flow">[3]</span> <span class="code-keyword">if</span> (egt > <span class="code-number">1000.0</span>) { <span class="code-comment">// CHECK LIMIT</span></span>
+<span class="code-line"><span class="code-operator">    </span><span class="code-flow">[4]</span> fuelFlow *= <span class="code-number">0.8</span>; <span class="code-comment">// EMERGENCY FUEL CUT</span></span>
+<span class="code-line"><span class="code-operator">    </span><span class="code-flow">[4]</span> <span class="code-keyword">print</span>(<span class="code-string">"OVERTEMPERATURE - FUEL REDUCED 20%"</span>);</span>
+<span class="code-line"><span class="code-operator">}</span> <span class="code-keyword">else</span> {</span>
+<span class="code-line"><span class="code-operator">    </span><span class="code-flow">[4]</span> <span class="code-keyword">print</span>(<span class="code-string">"NORMAL OPERATION - NO ACTION"</span>);</span>
+<span class="code-line"><span class="code-operator">}</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// FLOWCHART EXECUTION PATH:</span></span>
+<span class="code-line"><span class="code-number">[1]</span> MEASURE → <span class="code-number">[2]</span> CALCULATE → <span class="code-number">[3]</span> CHECK → <span class="code-number">[4]</span> ${overLimit ? '<span class="code-operator">DANGER PATH</span>' : '<span class="code-keyword"> SAFE PATH</span>'}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// LIVE RESULTS:</span></span>
+<span class="code-line">EGT: <span class="code-number">${egt}°C</span> | Fuel: <span class="code-number">${fuelFlow}L/min</span> | FLOW: <span class="code-operator">${overLimit ? 'OVERHEAT' : ' NORMAL'}</span></span>
+      `;
+      elements.codeDisplay.innerHTML = code;
+    }
+
+    function updateDashboard() {
+      state.wa = Number(elements.waSlider.value);
+      state.temp = Number(elements.tempSlider.value);
+      state.fanSpeed = Number(elements.rpmSlider.value);
+      
+      updateSlider(elements.waSlider, elements.waDisplay, 0, 500);
+      updateSlider(elements.tempSlider, elements.tempDisplay, -20, 200);
+      updateSlider(elements.rpmSlider, elements.rpmDisplay, 0, 12000);
+      
+      const engineState = calculateEngineState();
+      updateVisuals(engineState);
+      updateCode(engineState);
+    }
+
+    // Event listeners
+    elements.waSlider.addEventListener('input', updateDashboard);
+    elements.tempSlider.addEventListener('input', updateDashboard);
+    elements.rpmSlider.addEventListener('input', updateDashboard);
+
+    // Initial load
+    updateDashboard();
+  </script>
+</body>
+</html>
